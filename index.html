@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>フラッシュ暗算オンライン | サポート・公式案内</title>
+    <meta
+      name="description"
+      content="フラッシュ暗算オンラインの公式サポートページ、プライバシーポリシー、利用規約のご案内です。"
+    />
+    <style>
+      :root {
+        --bg: #050507;
+        --card: #0f1115;
+        --border: #232730;
+        --text: #e4e4e7;
+        --muted: #a1a1aa;
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.75;
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #000;
+        border: 1px solid var(--accent);
+        display: grid;
+        place-items: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 800;
+        font-size: 18px;
+        color: #00ff66;
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.3;
+      }
+      .subtitle {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        font-size: 14px;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav a:hover,
+      nav a.active {
+        color: var(--accent);
+      }
+      section.card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 17px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      h2::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .contact-box {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #34d399;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .contact-box:hover {
+        background: rgba(16, 185, 129, 0.22);
+      }
+      .faq-q {
+        font-weight: 700;
+        color: #fff;
+        margin: 14px 0 4px;
+        font-size: 14px;
+      }
+      .faq-a {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .links-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .btn-link {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: #181b22;
+        border: 1px solid var(--border);
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .btn-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">123</div>
+          <div>
+            <h1>フラッシュ暗算オンライン</h1>
+            <p class="subtitle">Flash Anzan Online — 公式サポートページ</p>
+          </div>
+        </div>
+        <nav aria-label="サイト内ナビゲーション">
+          <a href="./" class="active">サポート</a>
+          <a href="./privacy.html">プライバシーポリシー</a>
+          <a href="./terms.html">利用規約</a>
+        </nav>
+      </header>
+
+      <section class="card">
+        <h2>アプリについて</h2>
+        <p>
+          「フラッシュ暗算オンライン」は、純黒背景に映える視認性の高い数字表示と、緊張感ある3本先取の早押しオンライン対戦・世界ランキング・ソロ練習機能を備えたフラッシュ暗算アプリです。
+        </p>
+        <ul>
+          <li><strong>オンライン対戦：</strong> 初級・上級・超上級の3クラスでリアルタイム早押し勝負</li>
+          <li><strong>ソロ練習：</strong> 桁数・口数・表示速度を自由に設定してオフラインでも練習可能</li>
+          <li><strong>カスタマイズ：</strong> テンキー配列（電話型／電卓型）やアイコンの変更に対応</li>
+        </ul>
+      </section>
+
+      <section class="card" id="support">
+        <h2>サポート・お問い合わせ</h2>
+        <p>
+          不具合のご報告、ご意見・ご要望、アプリ内課金に関するお問い合わせは、以下のメールアドレスまでご連絡ください。
+        </p>
+        <a class="contact-box" href="mailto:uekiproject.app@gmail.com">
+          uekiproject.app@gmail.com
+        </a>
+        <p style="margin-top: 12px; font-size: 13px; color: var(--muted);">
+          ※お問い合わせの際は、ご利用中の端末名・OS バージョン・発生した状況をお知らせいただくと確認がスムーズです。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>よくある質問（FAQ）</h2>
+
+        <p class="faq-q">Q. アプリ内課金で購入した「広告削除」や特別アイコンを復元したい</p>
+        <p class="faq-a">
+          アプリ内の「設定」画面（またはアイコンショップ画面）にある「過去の購入を復元する」ボタンから、同じ Apple Account での購入履歴を復元できます。
+        </p>
+
+        <p class="faq-q">Q. プレイデータや世界ランキングの記録を削除したい</p>
+        <p class="faq-a">
+          アプリ内の「設定」画面下部にある「全プレイデータの削除・初期化」から、端末内データおよびランキング上の記録をいつでも削除できます。
+        </p>
+
+        <p class="faq-q">Q. 音が出ない場合はどうすればよいですか？</p>
+        <p class="faq-a">
+          アプリ内の「設定」で効果音がオンになっているか、および端末側の音量設定をご確認ください。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>規約・ポリシー</h2>
+        <div class="links-row">
+          <a class="btn-link" href="./privacy.html">プライバシーポリシーを読む</a>
+          <a class="btn-link" href="./terms.html">利用規約を読む</a>
+        </div>
+      </section>
+
+      <footer>
+        <span>運営：sa-ji</span>
+        <span>&copy; 2026 sa-ji</span>
+      </footer>
+    </div>
+  </body>
+</html>
+

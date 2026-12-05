@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>フレンド対戦の招待 | 5になったら負けるアレ（FIVE OUT）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --blue: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    .desc {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .code-box {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .code-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #047857;
+      margin-bottom: 4px;
+    }
+    .code-value {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-open {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-copy {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .copy-status {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .store-box {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .store-box h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .store-box p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .store-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .store-btn {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .store-btn.disabled {
+      color: #94a3b8;
+      background: #f8fafc;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <p class="eyebrow">FIVE OUT</p>
+      <h1>フレンド対戦への招待</h1>
+      <p class="desc" id="invite-desc">
+        「5になったら負けるアレ」のフレンド対戦に招待されました。アプリを開いて対戦を始めましょう。
+      </p>
+
+      <div class="code-box">
+        <div class="code-label">6桁の合言葉</div>
+        <div class="code-value" id="code-display">------</div>
+      </div>
+
+      <a class="btn btn-open" id="open-app-btn" href="waribashi-battle://friend">アプリを開く</a>
+      <button class="btn btn-copy" id="copy-code-btn" type="button">合言葉をコピー</button>
+      <div class="copy-status" id="copy-status" aria-live="polite"></div>
+
+      <div class="store-box">
+        <h2>アプリをまだお持ちでない場合</h2>
+        <p>ストアからアプリをインストールし、初回ガイド完了後に「フレンド対戦」から上の6桁の合言葉を入力してください。</p>
+        <div class="store-links">
+          <a class="store-btn" id="app-store-link" href="#">App Store</a>
+          <a class="store-btn" id="google-play-link" href="#">Google Play</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Replace with published store URLs before release
+      var APP_STORE_URL = '';
+      var GOOGLE_PLAY_URL = '';
+
+      var params = new URLSearchParams(window.location.search);
+      var rawCode = (params.get('code') || '').trim();
+      var valid = /^\d{6}$/.test(rawCode);
+
+      var codeEl = document.getElementById('code-display');
+      var descEl = document.getElementById('invite-desc');
+      var openBtn = document.getElementById('open-app-btn');
+      var copyBtn = document.getElementById('copy-code-btn');
+      var statusEl = document.getElementById('copy-status');
+
+      if (valid) {
+        codeEl.textContent = rawCode;
+        openBtn.href = 'waribashi-battle://friend?code=' + encodeURIComponent(rawCode);
+      } else {
+        codeEl.textContent = '無効なコード';
+        descEl.textContent = 'URLに合言葉が含まれていないか形式が正しくありません。招待リンクをもう一度ご確認ください。';
+        openBtn.href = 'waribashi-battle://friend';
+        copyBtn.disabled = true;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (!valid) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(rawCode).then(function () {
+            statusEl.textContent = '合言葉をコピーしました';
+          }).catch(function () {
+            statusEl.textContent = '合言葉: ' + rawCode;
+          });
+        } else {
+          statusEl.textContent = '合言葉: ' + rawCode;
+        }
+      });
+
+      var appStoreLink = document.getElementById('app-store-link');
+      var playStoreLink = document.getElementById('google-play-link');
+      if (APP_STORE_URL) {
+        appStoreLink.href = APP_STORE_URL;
+      } else {
+        appStoreLink.classList.add('disabled');
+        appStoreLink.textContent = 'App Store（準備中）';
+      }
+      if (GOOGLE_PLAY_URL) {
+        playStoreLink.href = GOOGLE_PLAY_URL;
+      } else {
+        playStoreLink.classList.add('disabled');
+        playStoreLink.textContent = 'Google Play（準備中）';
+      }
+    })();
+  </script>
+</body>
+</html>

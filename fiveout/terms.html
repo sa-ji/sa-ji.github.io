@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>利用規約 | 5になったら負けるアレ（FIVE OUT）</title>
+  <title>利用規約 | FIVE OUT</title>
   <style>
     body {
       margin: 0;
@@ -15,7 +15,34 @@
     .wrap {
       max-width: 760px;
       margin: 0 auto;
-      padding: 28px 18px 56px;
+      padding: 24px 18px 56px;
+    }
+    .nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      color: #ffffff;
     }
     .card {
       background: #ffffff;
@@ -45,26 +72,26 @@
     ul {
       padding-left: 20px;
     }
-    .nav {
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-    .nav a {
-      color: #0284c7;
-      text-decoration: none;
-      font-weight: 700;
+    [hidden] {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="nav"><a href="./">トップへ戻る</a></div>
-    <article class="card">
+    <div class="nav">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-ja">日本語</button>
+        <button type="button" class="lang-btn" id="btn-en">English</button>
+      </div>
+    </div>
+
+    <article class="card" id="doc-ja">
       <h1>利用規約</h1>
-      <p class="updated">最終更新日: 2026年12月4日</p>
+      <p class="updated">最終更新日: 2026年12月5日</p>
 
       <p>
-        本利用規約（以下「本規約」）は、「5になったら負けるアレ（FIVE OUT）」（以下「本アプリ」）の利用条件を定めるものです。ユーザーは本アプリを利用することにより、本規約に同意したものとみなされます。
+        本利用規約（以下「本規約」）は、「5になったら負けるアレ（FIVE OUT - Chopsticks Battle）」（以下「本アプリ」）の利用条件を定めるものです。ユーザーは本アプリを利用することにより、本規約に同意したものとみなされます。
       </p>
 
       <h2>1. 提供内容</h2>
@@ -97,6 +124,95 @@
         本アプリは現状有姿で提供されるものとし、通信環境・端末状況・外部サービスの障害等によるデータの消失や損害について、開発者は故意または重過失がある場合を除き責任を負いません。本アプリの内容は予告なく変更・終了することがあります。
       </p>
     </article>
+
+    <article class="card" id="doc-en" hidden>
+      <h1>Terms of Service</h1>
+      <p class="updated">Last updated: December 5, 2026</p>
+
+      <p>
+        These Terms of Service govern your use of "FIVE OUT - Chopsticks Battle" ("the App"). By using the App, you agree to these terms.
+      </p>
+
+      <h2>1. Service Overview</h2>
+      <p>
+        The App provides online Chopsticks battles (Ranked Match and Friend Battle) as well as offline Single Player CPU matches.
+      </p>
+
+      <h2>2. Prohibited Conduct</h2>
+      <ul>
+        <li>Registering offensive, abusive, or inappropriate nicknames</li>
+        <li>Tampering with, reverse-engineering, cheating, overloading servers, or interfering with network communications</li>
+        <li>Any other conduct deemed inappropriate by the developer</li>
+      </ul>
+
+      <h2>3. Match Rules &amp; Penalties</h2>
+      <p>
+        Force-quitting a ranked match or failing to reconnect within the grace period after disconnecting will be recorded as a loss to protect rating integrity.
+      </p>
+
+      <h2>4. In-App Purchases (IAP)</h2>
+      <ul>
+        <li>Paid items in the App are processed through Apple App Store or Google Play billing systems.</li>
+        <li>Cancellations and refunds are governed by the respective store policies.</li>
+        <li>Non-consumable purchases (such as Remove Ads and Exclusive Skins) can be restored on the same store account via Restore Purchases. Consumable coin packs are not restorable.</li>
+        <li>Free coins, gacha progress, and local battle stats stored on your device are cleared if you uninstall the App.</li>
+      </ul>
+
+      <h2>5. Disclaimer</h2>
+      <p>
+        The App is provided "as is". Except in cases of willful misconduct or gross negligence, the developer is not liable for data loss or damages caused by network issues, device environments, or third-party service outages. Features may be updated or discontinued without prior notice.
+      </p>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'fiveout_web_lang';
+      var TITLES = {
+        ja: '利用規約 | 5になったら負けるアレ（FIVE OUT）',
+        en: 'Terms of Service | FIVE OUT - Chopsticks Battle'
+      };
+
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').toLowerCase();
+        if (q === 'ja' || q === 'en') return q;
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'ja' || saved === 'en') return saved;
+        } catch (e) {}
+        var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+        return /^ja\b/.test(nav) ? 'ja' : 'en';
+      }
+
+      function applyLang(lang, persist) {
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES.en;
+        document.getElementById('doc-ja').hidden = lang !== 'ja';
+        document.getElementById('doc-en').hidden = lang === 'ja';
+
+        document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById('btn-ja').addEventListener('click', function () {
+        applyLang('ja', true);
+      });
+      document.getElementById('btn-en').addEventListener('click', function () {
+        applyLang('en', true);
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>

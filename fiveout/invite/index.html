@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>フレンド対戦の招待 | 5になったら負けるアレ（FIVE OUT）</title>
+  <title>フレンド対戦の招待 | FIVE OUT</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -25,7 +25,32 @@
     .wrap {
       max-width: 520px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 20px 16px 48px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--blue);
+      color: #ffffff;
     }
     .card {
       background: var(--card);
@@ -144,15 +169,22 @@
 </head>
 <body>
   <main class="wrap">
+    <div class="topbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-ja">日本語</button>
+        <button type="button" class="lang-btn" id="btn-en">English</button>
+      </div>
+    </div>
+
     <section class="card">
       <p class="eyebrow">FIVE OUT</p>
-      <h1>フレンド対戦への招待</h1>
+      <h1 id="page-heading">フレンド対戦への招待</h1>
       <p class="desc" id="invite-desc">
         「5になったら負けるアレ」のフレンド対戦に招待されました。アプリを開いて対戦を始めましょう。
       </p>
 
       <div class="code-box">
-        <div class="code-label">6桁の合言葉</div>
+        <div class="code-label" id="code-label">6桁の合言葉</div>
         <div class="code-value" id="code-display">------</div>
       </div>
 
@@ -161,8 +193,8 @@
       <div class="copy-status" id="copy-status" aria-live="polite"></div>
 
       <div class="store-box">
-        <h2>アプリをまだお持ちでない場合</h2>
-        <p>ストアからアプリをインストールし、初回ガイド完了後に「フレンド対戦」から上の6桁の合言葉を入力してください。</p>
+        <h2 id="store-heading">アプリをまだお持ちでない場合</h2>
+        <p id="store-desc">ストアからアプリをインストールし、初回ガイド完了後に「フレンド対戦」から上の6桁の合言葉を入力してください。</p>
         <div class="store-links">
           <a class="store-btn" id="app-store-link" href="#">App Store</a>
           <a class="store-btn" id="google-play-link" href="#">Google Play</a>
@@ -173,57 +205,146 @@
 
   <script>
     (function () {
+      var STORAGE_KEY = 'fiveout_web_lang';
       // Replace with published store URLs before release
       var APP_STORE_URL = '';
       var GOOGLE_PLAY_URL = '';
+
+      var COPY = {
+        ja: {
+          pageTitle: 'フレンド対戦の招待 | 5になったら負けるアレ（FIVE OUT）',
+          heading: 'フレンド対戦への招待',
+          descValid: '「5になったら負けるアレ」のフレンド対戦に招待されました。アプリを開いて対戦を始めましょう。',
+          descInvalid: 'URLに合言葉が含まれていないか形式が正しくありません。招待リンクをもう一度ご確認ください。',
+          codeLabel: '6桁の合言葉',
+          invalidCode: '無効なコード',
+          openApp: 'アプリを開く',
+          copyCode: '合言葉をコピー',
+          copied: '合言葉をコピーしました',
+          codeLine: '合言葉: ',
+          storeHeading: 'アプリをまだお持ちでない場合',
+          storeDesc: 'ストアからアプリをインストールし、初回ガイド完了後に「フレンド対戦」から上の6桁の合言葉を入力してください。',
+          appStorePending: 'App Store（準備中）',
+          playStorePending: 'Google Play（準備中）'
+        },
+        en: {
+          pageTitle: 'Friend Battle Invite | FIVE OUT - Chopsticks Battle',
+          heading: 'Friend Battle Invite',
+          descValid: 'You have been invited to a Friend Battle in FIVE OUT - Chopsticks Battle. Open the app to start playing.',
+          descInvalid: 'The room code in this invite URL is missing or invalid. Please ask your friend for a valid link.',
+          codeLabel: '6-Digit Room Code',
+          invalidCode: 'Invalid Code',
+          openApp: 'Open App',
+          copyCode: 'Copy Code',
+          copied: 'Room code copied',
+          codeLine: 'Room Code: ',
+          storeHeading: "Don't have the app yet?",
+          storeDesc: 'Install the app from your store, complete the quick tutorial, and enter the 6-digit code above in Friend Battle.',
+          appStorePending: 'App Store (Coming Soon)',
+          playStorePending: 'Google Play (Coming Soon)'
+        }
+      };
 
       var params = new URLSearchParams(window.location.search);
       var rawCode = (params.get('code') || '').trim();
       var valid = /^\d{6}$/.test(rawCode);
 
+      function detectInitialLang() {
+        var q = (params.get('lang') || '').toLowerCase();
+        if (q === 'ja' || q === 'en') return q;
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'ja' || saved === 'en') return saved;
+        } catch (e) {}
+        var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+        return /^ja\b/.test(nav) ? 'ja' : 'en';
+      }
+
+      var currentLang = detectInitialLang();
       var codeEl = document.getElementById('code-display');
       var descEl = document.getElementById('invite-desc');
       var openBtn = document.getElementById('open-app-btn');
       var copyBtn = document.getElementById('copy-code-btn');
       var statusEl = document.getElementById('copy-status');
+      var appStoreLink = document.getElementById('app-store-link');
+      var playStoreLink = document.getElementById('google-play-link');
 
-      if (valid) {
-        codeEl.textContent = rawCode;
-        openBtn.href = 'waribashi-battle://friend?code=' + encodeURIComponent(rawCode);
-      } else {
-        codeEl.textContent = '無効なコード';
-        descEl.textContent = 'URLに合言葉が含まれていないか形式が正しくありません。招待リンクをもう一度ご確認ください。';
-        openBtn.href = 'waribashi-battle://friend';
-        copyBtn.disabled = true;
+      function applyLang(lang, persist) {
+        currentLang = lang;
+        var c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = c.pageTitle;
+        document.getElementById('page-heading').textContent = c.heading;
+        document.getElementById('code-label').textContent = c.codeLabel;
+        openBtn.textContent = c.openApp;
+        copyBtn.textContent = c.copyCode;
+        document.getElementById('store-heading').textContent = c.storeHeading;
+        document.getElementById('store-desc').textContent = c.storeDesc;
+
+        if (valid) {
+          codeEl.textContent = rawCode;
+          descEl.textContent = c.descValid;
+          openBtn.href = 'waribashi-battle://friend?code=' + encodeURIComponent(rawCode);
+          copyBtn.disabled = false;
+        } else {
+          codeEl.textContent = c.invalidCode;
+          descEl.textContent = c.descInvalid;
+          openBtn.href = 'waribashi-battle://friend';
+          copyBtn.disabled = true;
+        }
+
+        if (APP_STORE_URL) {
+          appStoreLink.href = APP_STORE_URL;
+          appStoreLink.textContent = 'App Store';
+          appStoreLink.classList.remove('disabled');
+        } else {
+          appStoreLink.classList.add('disabled');
+          appStoreLink.textContent = c.appStorePending;
+        }
+        if (GOOGLE_PLAY_URL) {
+          playStoreLink.href = GOOGLE_PLAY_URL;
+          playStoreLink.textContent = 'Google Play';
+          playStoreLink.classList.remove('disabled');
+        } else {
+          playStoreLink.classList.add('disabled');
+          playStoreLink.textContent = c.playStorePending;
+        }
+
+        document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.toString());
+          } catch (e) {}
+        }
       }
 
       copyBtn.addEventListener('click', function () {
         if (!valid) return;
+        var c = COPY[currentLang] || COPY.en;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(rawCode).then(function () {
-            statusEl.textContent = '合言葉をコピーしました';
+            statusEl.textContent = c.copied;
           }).catch(function () {
-            statusEl.textContent = '合言葉: ' + rawCode;
+            statusEl.textContent = c.codeLine + rawCode;
           });
         } else {
-          statusEl.textContent = '合言葉: ' + rawCode;
+          statusEl.textContent = c.codeLine + rawCode;
         }
       });
 
-      var appStoreLink = document.getElementById('app-store-link');
-      var playStoreLink = document.getElementById('google-play-link');
-      if (APP_STORE_URL) {
-        appStoreLink.href = APP_STORE_URL;
-      } else {
-        appStoreLink.classList.add('disabled');
-        appStoreLink.textContent = 'App Store（準備中）';
-      }
-      if (GOOGLE_PLAY_URL) {
-        playStoreLink.href = GOOGLE_PLAY_URL;
-      } else {
-        playStoreLink.classList.add('disabled');
-        playStoreLink.textContent = 'Google Play（準備中）';
-      }
+      document.getElementById('btn-ja').addEventListener('click', function () {
+        applyLang('ja', true);
+      });
+      document.getElementById('btn-en').addEventListener('click', function () {
+        applyLang('en', true);
+      });
+
+      applyLang(currentLang, false);
     })();
   </script>
 </body>

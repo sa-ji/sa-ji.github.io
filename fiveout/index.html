@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5になったら負けるアレ（FIVE OUT）</title>
+  <title>5になったら負けるアレ | FIVE OUT - Chopsticks Battle</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -25,7 +25,32 @@
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      padding: 32px 18px 56px;
+      padding: 20px 18px 56px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
     }
     .hero {
       background: var(--card);
@@ -105,23 +130,29 @@
 </head>
 <body>
   <main class="wrap">
+    <div class="topbar">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-ja">日本語</button>
+        <button type="button" class="lang-btn" id="btn-en">English</button>
+      </div>
+    </div>
+
     <section class="hero">
       <p class="eyebrow">FIVE OUT</p>
-      <h1>5になったら負けるアレ</h1>
-      <p class="lead">
+      <h1 id="hero-title">5になったら負けるアレ</h1>
+      <p class="lead" id="hero-lead">
         昔ながらの手遊びゲーム「割り箸（マッチ棒）」を、オンライン対戦・フレンド対戦・オフラインCPU対戦で手軽に遊べる対戦ゲームアプリです。
       </p>
       <div class="links">
-        <a class="btn btn-primary" href="./invite/">フレンド招待ページ</a>
-        <a class="btn" href="./privacy.html">プライバシーポリシー</a>
-        <a class="btn" href="./terms.html">利用規約</a>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdeJ6rhJnZqD5Sd5-pnKQ09yPQdZCwBJ11LzzPcOabyW4M5mg/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+        <a class="btn" id="link-privacy" href="./privacy.html">プライバシーポリシー</a>
+        <a class="btn" id="link-terms" href="./terms.html">利用規約</a>
+        <a class="btn" id="link-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSdeJ6rhJnZqD5Sd5-pnKQ09yPQdZCwBJ11LzzPcOabyW4M5mg/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
       </div>
     </section>
 
     <section class="section">
-      <h2>主な特徴</h2>
-      <ul>
+      <h2 id="features-title">主な特徴</h2>
+      <ul id="features-list">
         <li>世界中のプレイヤーと対戦できるランダムマッチ（レーティング・ランキング対応）</li>
         <li>6桁の合言葉とローカルルール設定で遊べるフレンド対戦</li>
         <li>初級から完全解析レベルの最強AIまで選べるオフラインCPU対戦</li>
@@ -130,10 +161,108 @@
     </section>
 
     <footer>
-      <a href="./privacy.html">プライバシーポリシー</a>
-      <a href="./terms.html">利用規約</a>
-      <a href="./app-ads.txt">app-ads.txt</a>
+      <a id="footer-privacy" href="./privacy.html">プライバシーポリシー</a>
+      <a id="footer-terms" href="./terms.html">利用規約</a>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'fiveout_web_lang';
+      var COPY = {
+        ja: {
+          pageTitle: '5になったら負けるアレ（FIVE OUT）',
+          heroTitle: '5になったら負けるアレ',
+          heroLead: '昔ながらの手遊びゲーム「割り箸（マッチ棒）」を、オンライン対戦・フレンド対戦・オフラインCPU対戦で手軽に遊べる対戦ゲームアプリです。',
+          privacy: 'プライバシーポリシー',
+          terms: '利用規約',
+          contact: 'お問い合わせ',
+          featuresTitle: '主な特徴',
+          features: [
+            '世界中のプレイヤーと対戦できるランダムマッチ（レーティング・ランキング対応）',
+            '6桁の合言葉とローカルルール設定で遊べるフレンド対戦',
+            '初級から完全解析レベルの最強AIまで選べるオフラインCPU対戦',
+            '対戦報酬のコインで楽しめる被りなしガチャと豊富なスキンカスタマイズ'
+          ]
+        },
+        en: {
+          pageTitle: 'FIVE OUT - Chopsticks Battle',
+          heroTitle: 'FIVE OUT - Chopsticks Battle',
+          heroLead: 'Play the classic finger game "Chopsticks" anytime with real-time online ranked battles, custom-rule friend matches, and offline CPU modes.',
+          privacy: 'Privacy Policy',
+          terms: 'Terms of Service',
+          contact: 'Contact & Feedback',
+          featuresTitle: 'Key Features',
+          features: [
+            'Real-time Ranked Matches against players worldwide with Elo ratings and Top 100 leaderboard',
+            'Friend Battle rooms with 6-digit codes and customizable local rules',
+            'Offline Single Player mode ranging from Easy to solved Master AI',
+            'Duplicate-free Coin Gacha and rich hand, board, and avatar skin customization'
+          ]
+        }
+      };
+
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').toLowerCase();
+        if (q === 'ja' || q === 'en') return q;
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'ja' || saved === 'en') return saved;
+        } catch (e) {}
+        var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+        return /^ja\b/.test(nav) ? 'ja' : 'en';
+      }
+
+      function applyLang(lang, persist) {
+        var c = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = c.pageTitle;
+        document.getElementById('hero-title').textContent = c.heroTitle;
+        document.getElementById('hero-lead').textContent = c.heroLead;
+        document.getElementById('link-privacy').textContent = c.privacy;
+        document.getElementById('link-terms').textContent = c.terms;
+        document.getElementById('link-contact').textContent = c.contact;
+        document.getElementById('features-title').textContent = c.featuresTitle;
+        document.getElementById('footer-privacy').textContent = c.privacy;
+        document.getElementById('footer-terms').textContent = c.terms;
+
+        var listEl = document.getElementById('features-list');
+        listEl.innerHTML = '';
+        c.features.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          listEl.appendChild(li);
+        });
+
+        var suffix = '?lang=' + lang;
+        document.getElementById('link-privacy').href = './privacy.html' + suffix;
+        document.getElementById('link-terms').href = './terms.html' + suffix;
+        document.getElementById('footer-privacy').href = './privacy.html' + suffix;
+        document.getElementById('footer-terms').href = './terms.html' + suffix;
+
+        document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById('btn-ja').addEventListener('click', function () {
+        applyLang('ja', true);
+      });
+      document.getElementById('btn-en').addEventListener('click', function () {
+        applyLang('en', true);
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>プライバシーポリシー | 5になったら負けるアレ（FIVE OUT）</title>
+  <title>プライバシーポリシー | FIVE OUT</title>
   <style>
     body {
       margin: 0;
@@ -15,7 +15,34 @@
     .wrap {
       max-width: 760px;
       margin: 0 auto;
-      padding: 28px 18px 56px;
+      padding: 24px 18px 56px;
+    }
+    .nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      color: #ffffff;
     }
     .card {
       background: #ffffff;
@@ -45,26 +72,26 @@
     ul {
       padding-left: 20px;
     }
-    .nav {
-      margin-bottom: 16px;
-      font-size: 14px;
-    }
-    .nav a {
-      color: #0284c7;
-      text-decoration: none;
-      font-weight: 700;
+    [hidden] {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="nav"><a href="./">トップへ戻る</a></div>
-    <article class="card">
+    <div class="nav">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-ja">日本語</button>
+        <button type="button" class="lang-btn" id="btn-en">English</button>
+      </div>
+    </div>
+
+    <article class="card" id="doc-ja">
       <h1>プライバシーポリシー</h1>
-      <p class="updated">最終更新日: 2026年12月4日</p>
+      <p class="updated">最終更新日: 2026年12月5日</p>
 
       <p>
-        本プライバシーポリシーは、「5になったら負けるアレ（FIVE OUT）」（以下「本アプリ」）におけるユーザー情報の取り扱いについて定めるものです。
+        本プライバシーポリシーは、「5になったら負けるアレ（FIVE OUT - Chopsticks Battle）」（以下「本アプリ」）におけるユーザー情報の取り扱いについて定めるものです。
       </p>
 
       <h2>1. 取得する情報</h2>
@@ -85,12 +112,12 @@
         <li>不正行為・通信妨害等の防止およびサービス品質の維持</li>
       </ul>
 
-      <h2>3. 広告配信・トラッキング（Google AdMob / ATT）</h2>
+      <h2>3. 広告配信・トラッキング（Google AdMob / UMP / ATT）</h2>
       <p>
         本アプリでは広告配信のため Google AdMob を利用する場合があります。広告配信事業者は、広告の表示および効果測定のために端末情報や広告識別子等を取得することがあります。
       </p>
       <p>
-        iOS 端末においては、App Tracking Transparency（ATT）の許可ダイアログを通じてユーザーの同意を得た場合にのみパーソナライズ広告のためのトラッキングを行います。同意しない場合でもアプリの基本機能は問題なく利用できます。
+        iOS 端末においては、App Tracking Transparency（ATT）の許可ダイアログを通じてユーザーの同意を得た場合にのみパーソナライズ広告のためのトラッキングを行います。また、英国・スイス等の同意メッセージ対象地域では Google User Messaging Platform（UMP）による同意確認を行い、設定画面の「広告のプライバシー設定」からいつでも同意内容を変更できます。
       </p>
 
       <h2>4. データの削除・初期化</h2>
@@ -105,6 +132,102 @@
         よりご連絡ください。
       </p>
     </article>
+
+    <article class="card" id="doc-en" hidden>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 5, 2026</p>
+
+      <p>
+        This Privacy Policy explains how "FIVE OUT - Chopsticks Battle" ("the App") handles user data.
+      </p>
+
+      <h2>1. Information We Process</h2>
+      <p>To provide online matchmaking and leaderboard features, the App processes only the following data:</p>
+      <ul>
+        <li>An anonymous authentication identifier (Supabase Anonymous Auth ID)</li>
+        <li>Your chosen in-game nickname</li>
+        <li>Gameplay records such as rating, win/loss/draw counts, streaks, and equipped avatar ID</li>
+      </ul>
+      <p>
+        We do not collect real names, postal addresses, phone numbers, email addresses, or other directly identifiable personal information. Coins, gacha progress, and local settings are stored only on your device.
+      </p>
+
+      <h2>2. Purpose of Use</h2>
+      <ul>
+        <li>Providing Ranked Match and Friend Battle matchmaking and real-time gameplay sync</li>
+        <li>Calculating Elo ratings and displaying the Top 100 leaderboard</li>
+        <li>Preventing abuse or network tampering and maintaining service stability</li>
+      </ul>
+
+      <h2>3. Advertising &amp; Consent (Google AdMob / UMP / ATT)</h2>
+      <p>
+        The App may display advertisements using Google AdMob. Ad providers may process device signals or advertising identifiers for ad delivery and measurement.
+      </p>
+      <p>
+        On iOS devices, tracking for personalized advertising occurs only if you grant permission via the App Tracking Transparency (ATT) prompt. In regions where privacy consent messaging is required (such as the UK and Switzerland), consent is collected via Google User Messaging Platform (UMP), and you can update your choices anytime under Settings &gt; Ad Privacy Settings.
+      </p>
+
+      <h2>4. Data Deletion &amp; Reset</h2>
+      <p>
+        You can permanently delete your server ranking data and reset local data at any time via Settings &gt; Delete Ranking &amp; Reset Data inside the App.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        If you have questions about this policy, please contact us via Settings &gt; Feedback &amp; Support inside the App or through our
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdeJ6rhJnZqD5Sd5-pnKQ09yPQdZCwBJ11LzzPcOabyW4M5mg/viewform?usp=header" target="_blank" rel="noopener noreferrer">Contact Form</a>.
+      </p>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'fiveout_web_lang';
+      var TITLES = {
+        ja: 'プライバシーポリシー | 5になったら負けるアレ（FIVE OUT）',
+        en: 'Privacy Policy | FIVE OUT - Chopsticks Battle'
+      };
+
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').toLowerCase();
+        if (q === 'ja' || q === 'en') return q;
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'ja' || saved === 'en') return saved;
+        } catch (e) {}
+        var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+        return /^ja\b/.test(nav) ? 'ja' : 'en';
+      }
+
+      function applyLang(lang, persist) {
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang] || TITLES.en;
+        document.getElementById('doc-ja').hidden = lang !== 'ja';
+        document.getElementById('doc-en').hidden = lang === 'ja';
+
+        document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      document.getElementById('btn-ja').addEventListener('click', function () {
+        applyLang('ja', true);
+      });
+      document.getElementById('btn-en').addEventListener('click', function () {
+        applyLang('en', true);
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>
